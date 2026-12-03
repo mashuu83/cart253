@@ -418,26 +418,19 @@ function magnetize(){
 	innerElements.attractTo(mouseX, mouseY, settings.general.magnetPower);
 }
 
+// TODO 1 - Add (P)rompt to generate play prompts
+// Start cards stacked
+// Add sound effects and visuals to effects
+
 // TODO - Set all sprites to repel each other
 
 // TODO - Mixup/Shuffle/Tornado
 
 // TODO - Clear options inspired by mario paint
 
-// TODO - Draw some lines to make a background Grid (Memphis Style)
-// TODO - Add squiggle shapes which are not affected by physics, use scale randomness?
-
-// TODO - STICKY - Connect cards with joints
-
 // TODO - Move settings into JSON
 
 // OPTION - Refactor all the kepresses into a different kind of function that takes in the pressed key
-
-// Experimenting with Capsules
-// let capsule = new capsules.Sprite([settings.capsules.pointA, settings.capsules.pointB], settings.capsules.rounding);
-// Hmmm.. text on capsules is problematique appears on one side instead of centered
-// capsule.text = 'meets';
-// Might be time to explore using img's
 
 // OPTION - Stack the cards up
 	// _gameCard.x = gameCards.length * gameSettings.stackOffset;
@@ -446,8 +439,5 @@ function magnetize(){
 // FIX? - Fonts were working for screen text but not text on sprites... Maybe not supported
 // let silomFont = await loadFont('./assets/fonts/Silom.ttf');
 // let jerseyFont = await loadFont('./assets/fonts/Jersey.ttf');
-
-		// Made text size static
-		// starterTextRatio:30, // How much to divide screen by to get text size
 
 // NOTE Move towards(mouse) made an interesting effect where everything moved the way the mouse moved, all as a single group, so I implemented this on right click!
