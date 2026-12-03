@@ -4,6 +4,7 @@
 // Dr Pippin Barr, FAll 2026
 
 // Uses 'Corpora' for household object list https://github.com/dariusk/corpora/blob/master/data/objects/objects.json
+// Memphis pattern by Xiao Mei on Behance: https://www.behance.net/gallery/55454113/Memphis-pattern
 
 // Draw the Canvas
 // NOTE - It seems like the canvas needs to be drawn before q5 commands work, so I'm putting this at the very top, unlike in p5 where I would declare variables first.
@@ -30,6 +31,9 @@ springLeaf.addAni('./assets/images/ELR_SpringLeaf.png', 5);
 let blueFairy = new Visuals();
 blueFairy.addAni('./assets/images/Fairy1.png', 8);
 let bgImage = loadImage('./assets/images/memphisBG.webp');
+// FIX - Fonts currently break on sprites, can they be used only for helper text?
+// let silomFont = await loadFont('./assets/fonts/Silom.ttf');
+// let jerseyFont = await loadFont('./assets/fonts/Jersey.ttf');
 
 // Declarations for generic variables
 let grabber = undefined;
@@ -284,16 +288,14 @@ q5.update = function () {
 
 	if (kb.presses('J')){
 		// Check which sprites are under the mouse and then join them together
-		// Can I use JIT to get some range around the mouse
 		let cards = world.getSpritesAt(mouse);
-		// Checking to see how many sprites the keypress is seeing, this is behaving as expected...
+		// Checking to see how many sprites the keypress is seeing
 		console.log(cards.length);
 		for (let i=1; i<cards.length; i++){
 			let glue = new GlueJoint(cards[0], cards[i]);
 			glue.forceThreshold = 5000;
 			glue.torqueThreshold = 5000;
 		}
-		// Using GlueJoint
 		// TODO Add sound and particle effect
 	}
 
@@ -420,22 +422,19 @@ function magnetize(){
 
 // TODO 1 - Add (P)rompt to generate play prompts
 // JSON with list of play prompts
-// Add sound effects and visuals to effects
+// Update fonts for prompt and intro text
 // Add Startup intro screen
 // "Welcome to Elevator Pitch! A Card-Based Toy for sparking ideas,discussions, and joy"
 // "Click and Drag cards to arrange your ideas, using 'J' to stick cards together, or just have fun playing with the various tools"
+// Add sound effects and visuals to effects
 // Adjust new card functionality (Spawn location, stacking, colors)
+// Follow (U)p cards or prompts?
 
 // TODO 2 - Raycasting on the leaf blower
-// TODO - Mixup/Shuffle/Tornado
-// TODO - (B)urn a card to delete it
-// TODO - Clear options inspired by mario paint
-// TODO - Move settings into JSON
-
-// OPTION - Refactor all the kepresses into a different kind of function that takes in the pressed key
-
-// FIX? - Fonts were working for screen text but not text on sprites... Maybe not supported
-// let silomFont = await loadFont('./assets/fonts/Silom.ttf');
-// let jerseyFont = await loadFont('./assets/fonts/Jersey.ttf');
+// Mixup/Shuffle/Tornado
+// (B)urn a card to delete it
+// Clear options inspired by mario paint?
+// Move settings into JSON
+// Refactor all the kepresses into a different kind of function that takes in the pressed key?
 
 // NOTE Move towards(mouse) made an interesting effect where everything moved the way the mouse moved, all as a single group, so I implemented this on right click!
