@@ -286,8 +286,12 @@ q5.update = function () {
 		// Check which sprites are under the mouse and then join them together
 		// Can I use JIT to get some range around the mouse
 		let cards = world.getSpritesAt(mouse);
+		// Checking to see how many sprites the keypress is seeing, this is behaving as expected...
+		console.log(cards.length);
 		for (let i=1; i<cards.length; i++){
 			let glue = new GlueJoint(cards[0], cards[i]);
+			glue.forceThreshold = 5000;
+			glue.torqueThreshold = 5000;
 		}
 		// Using GlueJoint
 		// TODO Add sound and particle effect
