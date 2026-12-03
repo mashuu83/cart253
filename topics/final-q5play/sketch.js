@@ -418,16 +418,17 @@ function magnetize(){
 }
 
 // TODO 1 - Add (P)rompt to generate play prompts
-// Start cards stacked
+// JSON with list of play prompts
 // Add sound effects and visuals to effects
 // Add Startup intro screen
+// "Welcome to Elevator Pitch! A Card-Based Toy for sparking ideas,discussions, and joy"
+// "Click and Drag cards to arrange your ideas, using 'J' to stick cards together, or just have fun playing with the various tools"
+// Adjust new card functionality (Spawn location, stacking, colors)
 
-// TODO - Raycasting on the leaf blower
-
+// TODO 2 - Raycasting on the leaf blower
 // TODO - Mixup/Shuffle/Tornado
-
+// TODO - (B)urn a card to delete it
 // TODO - Clear options inspired by mario paint
-
 // TODO - Move settings into JSON
 
 // OPTION - Refactor all the kepresses into a different kind of function that takes in the pressed key
