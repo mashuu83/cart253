@@ -135,7 +135,7 @@ A collection and of various protoypes created Fall 2026
 
 ## Final Project & Weekly Reflections
 
-[Elevator Pitch | Digital Edition](https://mashuu83.github.io/cart253/topics/final-q5play/)
+[Elevator Pitch - Digital Edition](https://mashuu83.github.io/cart253/topics/final-q5play/)
 
 [Final Project Week 1](./topics/final-q5play/journal/finalReflections1.md) | [Final Project Week 2](./topics/journal/finalReflections2.md) | [Final Project Week 3](./topics/journal/finalReflections3.md) | [Final Project Week 4](./topics/journal/finalReflections4.md) 
 
