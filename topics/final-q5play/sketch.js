@@ -43,7 +43,7 @@ const settings = {
 		startTextColor:'black',
 		gridSpacing:25,
 		borderWidth:25,
-		borderColor:'brown',
+		borderColor:'white',
 		helperBoxSize:100,
 		magnetPower:30,
 	},
@@ -309,6 +309,7 @@ q5.update = function () {
 
 function drawBorders(_width){
 	borders.physics = STATIC;
+	borders.strokeWeight = 0;
 	borders.color = settings.general.borderColor;
 	new borders.Sprite(0, -canvas.hh, canvas.w, _width);
 	new borders.Sprite(0, canvas.hh, canvas.w, _width);
