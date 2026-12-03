@@ -139,7 +139,7 @@ A collection and of various protoypes created Fall 2026
 
 [Elevator Pitch - Digital Edition](https://mashuu83.github.io/cart253/topics/final-q5play/)
 
-[Final Project Week 1](./topics/final-q5play/journal/finalReflections1.md) | [Final Project Week 2](./topics/final-q5play/journal/finalReflections2.md) | [Final Project Week 3](./topics/final-q5play/journal/finalReflections3.md) | [Final Project Week 4](./topics/final-q5play/journal/finalReflections4.md) 
+[Final Project Reflections - Week 1](./topics/final-q5play/journals/finalReflections1.md) | [Final Project Reflections - Week 2](./topics/final-q5play/journals/finalReflections2.md) | [Final Project Reflections - Week 3](./topics/final-q5play/journals/finalReflections3.md) | [Final Project Reflections - Week 4](./topics/final-q5play/journals/finalReflections4.md) 
 
 [Final Class Presentation (Online Presentation - Includes Video)](https://www.icloud.com/keynote/00f1s6XfEFdJRoW5b27e9mlYA#CART_253_Final)
 
