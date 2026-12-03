@@ -6,9 +6,9 @@
 // Uses 'Corpora' for household object list https://github.com/dariusk/corpora/blob/master/data/objects/objects.json
 
 // Draw the Canvas
-// NOTE - It seems like the canvas needs to be drawn before q5 commands work, so I'm putting this at the very top, unlike in p5 where I would declare variables first
-await Canvas();
-
+// NOTE - It seems like the canvas needs to be drawn before q5 commands work, so I'm putting this at the very top, unlike in p5 where I would declare variables first.
+// Using a 'laptop size' canvas
+await Canvas(1536, 864);
 
 // DECLARE Program Variables and settings
 
@@ -22,13 +22,14 @@ let borders = new Group();
 // Additional group to address only inner elements but not borders (useful in Gravity shenanigans)
 let innerElements = new Group();
 
-// Declarations for the particle effects
+// Declarations for the assets
 let fallLeaf = new Visuals();
 fallLeaf.addAni('./assets/images/ELR_FallLeaf.png', 5);
 let springLeaf = new Visuals();
 springLeaf.addAni('./assets/images/ELR_SpringLeaf.png', 5);
 let blueFairy = new Visuals();
 blueFairy.addAni('./assets/images/Fairy1.png', 8);
+let bgImage = loadImage('./assets/images/memphisBG.webp');
 
 // Declarations for generic variables
 let grabber = undefined;
@@ -168,8 +169,8 @@ innerElements.passes(innerElements);
 // -------------------------------
 
 q5.update = function () {
-	// Draw the Background
-	background(settings.general.bgColor);
+	// Draw the Background image
+	background(bgImage);
 		
 	// Draw starting text
 	fill(settings.general.startTextColor);
