@@ -433,6 +433,7 @@ function magnetize(){
 // TODO 2 - Raycasting on the leaf blower
 // Mixup/Shuffle/Tornado
 // (B)urn a card to delete it
+// (W)ind
 // Clear options inspired by mario paint?
 // Move settings into JSON
 // Refactor all the kepresses into a different kind of function that takes in the pressed key?
