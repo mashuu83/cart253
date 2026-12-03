@@ -137,7 +137,7 @@ A collection and of various protoypes created Fall 2026
 
 ![Screenshot Final Project](./assets/screenshots/elevatorPitchDigital.png)
 
-[Elevator Pitch - Digital Edition](https://mashuu83.github.io/cart253/topics/final-q5play/)
+[Elevator Pitch - Digital Edition](https://mashuu83.github.io/cart253/topics/final-q5play/) | A digital card-deck/toy to inspire new game ideas (game X meets game Y) or discussions, or just to play with and have fun! | 'J' joins cards at cursor | [Code](https://github.com/mashuu83/cart253/blob/main/topics/final-q5play/sketch.js)
 
 [Final Project Reflections - Week 1](./topics/final-q5play/journals/finalReflections1.md) | [Final Project Reflections - Week 2](./topics/final-q5play/journals/finalReflections2.md) | [Final Project Reflections - Week 3](./topics/final-q5play/journals/finalReflections3.md) | [Final Project Reflections - Week 4](./topics/final-q5play/journals/finalReflections4.md) 
 
