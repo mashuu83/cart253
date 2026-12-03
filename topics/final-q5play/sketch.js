@@ -137,9 +137,8 @@ gameCards.rotationDrag = settings.gCard.rotationDrag;
 while (gameCards.length < settings.gCard.amount){
 	let _gameCard = new gameCards.Sprite(0,0,[settings.gCard.w, 100, settings.gCard.h, 80, settings.gCard.w, 100, settings.gCard.h, 80]);
 	_gameCard.fill = random(settings.gCard.colors);
-	_gameCard.x = random(-canvas.hw, canvas.hw);
-	_gameCard.y = random(-canvas.hh, canvas.hh);
-	_gameCard.rotation = random(0,360);
+	_gameCard.x = -(width/3) + (gameCards.length * settings.gCard.stackOffset);
+	_gameCard.y = -(height/4) + (2 * (gameCards.length * settings.gCard.stackOffset));
 	innerElements.add(_gameCard);
 }
 
@@ -421,8 +420,9 @@ function magnetize(){
 // TODO 1 - Add (P)rompt to generate play prompts
 // Start cards stacked
 // Add sound effects and visuals to effects
+// Add Startup intro screen
 
-// TODO - Set all sprites to repel each other
+// TODO - Raycasting on the leaf blower
 
 // TODO - Mixup/Shuffle/Tornado
 
@@ -431,10 +431,6 @@ function magnetize(){
 // TODO - Move settings into JSON
 
 // OPTION - Refactor all the kepresses into a different kind of function that takes in the pressed key
-
-// OPTION - Stack the cards up
-	// _gameCard.x = gameCards.length * gameSettings.stackOffset;
-	// _gameCard.y = gameCards.length * gameSettings.stackOffset * 2;
 
 // FIX? - Fonts were working for screen text but not text on sprites... Maybe not supported
 // let silomFont = await loadFont('./assets/fonts/Silom.ttf');
