@@ -135,11 +135,13 @@ A collection and of various protoypes created Fall 2026
 
 ## Final Project & Weekly Reflections
 
+![Screenshot Final Project](./assets/screenshots/elevatorPitchDigital.png)
+
 [Elevator Pitch - Digital Edition](https://mashuu83.github.io/cart253/topics/final-q5play/)
 
-[Final Project Week 1](./topics/final-q5play/journal/finalReflections1.md) | [Final Project Week 2](./topics/journal/finalReflections2.md) | [Final Project Week 3](./topics/journal/finalReflections3.md) | [Final Project Week 4](./topics/journal/finalReflections4.md) 
+[Final Project Week 1](./topics/final-q5play/journal/finalReflections1.md) | [Final Project Week 2](./topics/final-q5play/journal/finalReflections2.md) | [Final Project Week 3](./topics/final-q5play/journal/finalReflections3.md) | [Final Project Week 4](./topics/final-q5play/journal/finalReflections4.md) 
 
-[Final Class Presentation](https://www.icloud.com/keynote/00f1s6XfEFdJRoW5b27e9mlYA#CART_253_Final)
+[Final Class Presentation (Online Presentation - Includes Video)](https://www.icloud.com/keynote/00f1s6XfEFdJRoW5b27e9mlYA#CART_253_Final)
 
 ### Attributions
 Header Image taken from https://x.com/monmons137/header_photo
