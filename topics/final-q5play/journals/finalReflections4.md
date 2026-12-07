@@ -9,3 +9,5 @@ Struggle with layering the welcome screen which encouraged me to find a differen
 Added follow up cards to give more depth to the experience
 
 Want to add sounds and visuals to the tools
+
+Forcing a certain canvas size (we can't resize artworks!)

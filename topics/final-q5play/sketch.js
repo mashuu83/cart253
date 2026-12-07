@@ -78,7 +78,7 @@ const settings = {
 		textSize: 12,
 		drag: 5,
 		rotationDrag: 5,
-		colors: ['#93DFB8'],
+		colors: ['#93DFB8', '#FFEFD3', '#FFFEE4', '#D0ECEA', '#9FD6D2'],
 	},
 	triangles: {
 		amount: 50,
@@ -422,6 +422,10 @@ function stackCards() {
 	}
 
 	// Stack the Object Cards
+	for (let i = 0; i < twists.length; i++) {
+		twists[i].attractTo((width / 3) + (i * settings.gCard.stackOffset), -(height / 4) + (2 * (i * settings.gCard.stackOffset)), settings.gCard.stackingSpeed);
+		twists[i].rotateTo(0, 1.5);
+	}
 
 	// Stack the Circles
 	for (let i = 0; i < circles.length; i++) {
@@ -443,6 +447,7 @@ function addTwistCard() {
 	objectCard.textSize = settings.objCard.textSize;
 	objectCard.text = random(householdObjectText.objects);
 	objectCard.x = random(-canvas.hw, canvas.hw);
+	objectCard.y = jit(100);
 	objectCard.strokeWeight = 0;
 	objectCard.drag = settings.objCard.drag;
 	objectCard.rotationLock = true;
@@ -457,7 +462,6 @@ function magnetize() {
 
 // TODO 1 - 
 // Add sound effects and visuals to effects
-// Adjust random object functionality (Spawn location, stacking, colors)
 
 // TODO 2 - Raycasting on the leaf blower
 // Mixup/Shuffle/Tornado
@@ -466,5 +470,6 @@ function magnetize() {
 // Clear options inspired by mario paint?
 // Move settings into JSON
 // Refactor all the kepresses into a different kind of function that takes in the pressed key?
+// Update the Fairy behavior to be more interesting
 
 // NOTE Move towards(mouse) made an interesting effect where everything moved the way the mouse moved, all as a single group, so I implemented this on right click!
