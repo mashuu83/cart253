@@ -36,6 +36,8 @@ let bgImage = loadImage('./assets/images/memphisBG.webp');
 // Declarations for the sounds
 let explosionSound = await loadSound('./assets/sounds/mario-paint-soundpack-explode.mp3');
 let stackingSound = await loadSound('./assets/sounds/mario-paint-stacking.mp3');
+let chimeSound = await loadSound('./assets/sounds/mario-paint-soundpack-switch.mp3');
+let huhSound = await loadSound('./assets/sounds/mario-paint-soundpack-huh.mp3');
 
 // Declarations for generic variables
 let grabber = undefined;
@@ -332,17 +334,20 @@ q5.update = function () {
 			glue.forceThreshold = 5000;
 			glue.torqueThreshold = 5000;
 		}
-		// TODO Add sound and particle effect
+		// TODO Add particle effect
+		huhSound.play();
 	}
 
 	if (kb.pressed('P')) {
 		// Generate a random play prompt
 		settings.general.promptString = random(playPrompts.CardText);
+		chimeSound.play();
 	}
 
 	if (kb.pressed('F')) {
 		// Generate a follow up prompt
 		settings.general.promptString = random(followUps.CardText);
+		chimeSound.play();
 	}
 
 	// CLEANUPS (After doing effects)
