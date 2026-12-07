@@ -43,6 +43,7 @@ let layerCounter = 1000;
 let gameCardText = await loadJSON("./assets/data/gameNames.json");
 let householdObjectText = await loadJSON("./assets/data/objects.json");
 let playPrompts = await loadJSON("./assets/data/playPrompts.json");
+let followUps = await loadJSON("./assets/data/followUps.json");
 
 // Constants for all the game settings
 const settings = {
@@ -115,7 +116,7 @@ const settings = {
 		textColor: 'white',
 		strings: ["MEETS", "MIXED\nWITH", "VS.", "BUT\nIT'S", "STAR-\nRING"],
 	},
-	helpText: "(P)rompt (S)tack (J)oin at cursor e(X)plode (G)(R)avity (C)ard (L)eaf Blower (M)agnet",
+	helpText: "(P)rompt | (S)tack | (J)oin at cursor | (F)ollow-up | e(X)plode | (G)(R)avity | Random (O)bject | (L)eaf Blower | (M)agnet",
 }
 
 
@@ -272,7 +273,7 @@ q5.update = function () {
 	}
 
 	// Spawn Fairies
-	if (kb.pressing('F')) {
+	if (kb.pressing('8')) {
 		spawnFairies();
 	}
 
@@ -289,7 +290,7 @@ q5.update = function () {
 	}
 
 	//Add a new card with a Twist/Object
-	if (kb.presses('C')) {
+	if (kb.presses('O')) {
 		addTwistCard();
 	}
 
@@ -323,9 +324,14 @@ q5.update = function () {
 		// TODO Add sound and particle effect
 	}
 
-	if (kb.presses('P')) {
+	if (kb.pressed('P')) {
 		// Generate a random play prompt
-		settings.general.promptString = random(playPrompts.gameCardText);
+		settings.general.promptString = random(playPrompts.CardText);
+	}
+
+	if (kb.pressed('F')) {
+		// Generate a follow up prompt
+		settings.general.promptString = random(followUps.CardText);
 	}
 
 	// CLEANUPS (After doing effects)
@@ -450,12 +456,8 @@ function magnetize() {
 }
 
 // TODO 1 - 
-// Add Startup intro screen
-// "Welcome to Elevator Pitch! A Card-Based Toy for sparking ideas,discussions, and joy"
-// "Click and Drag cards to arrange your ideas, using 'J' to stick cards together, or just have fun playing with the various tools and toys (Can you find any hidden ones?)"
 // Add sound effects and visuals to effects
-// Adjust new card functionality (Spawn location, stacking, colors)
-// Follow (U)p cards or prompts?
+// Adjust random object functionality (Spawn location, stacking, colors)
 
 // TODO 2 - Raycasting on the leaf blower
 // Mixup/Shuffle/Tornado
