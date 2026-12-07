@@ -19,3 +19,6 @@ Tried a custom cursor for magnet effect which very much did not work out, but ma
 Forcing a certain canvas size (we can't resize artworks!)
 
 Layering does not work, going to try and use the array method instead
+
+
+Part of the process I need to learn is letting things go (wasted so much mental energy on this stupid glue splatter)
