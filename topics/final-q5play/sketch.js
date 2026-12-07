@@ -248,6 +248,8 @@ q5.update = function () {
 			// Add one to the layer counter and then set it so the card ends up on top
 			layerCounter++;
 			_clickedSprite.layer = layerCounter;
+			// Testing layering
+			console.log(_clickedSprite.name + " Layer is: " + _clickedSprite.layer);
 
 			// Put in the array at the top
 			if (_clickedSprite.groups.includes(gameCards)) {
@@ -505,12 +507,10 @@ function magnetize() {
 }
 
 function makeSplat() {
-	// Trying to force Splat to be the highest layer
-	let highest = 0;
-	for (let sp of allSprites) {
-		if (sp.layer > highest) highest = sp.layer;
-	}
-	splat.layer = highest + 1;
+	layerCounter++;
+	splat.layer = layerCounter;
+	// Testing layering
+	console.log("Splat Layer is: " + splat.layer);
 	splat.x = mouse.x;
 	splat.y = mouse.y;
 	splat.rotation = random(0, 360);
