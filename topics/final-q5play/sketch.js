@@ -5,6 +5,7 @@
 
 // Uses 'Corpora' for household object list https://github.com/dariusk/corpora/blob/master/data/objects/objects.json
 // Memphis pattern by Xiao Mei on Behance: https://www.behance.net/gallery/55454113/Memphis-pattern
+// Sounds taken from MARIO PAINT (c) 1992 Nintendo
 
 // Draw the Canvas
 // NOTE - It seems like the canvas needs to be drawn before q5 commands work, so I'm putting this at the very top, unlike in p5 where I would declare variables first.
@@ -34,9 +35,7 @@ let bgImage = loadImage('./assets/images/memphisBG.webp');
 
 // Declarations for the sounds
 let explosionSound = await loadSound('./assets/sounds/mario-paint-soundpack-explode.mp3');
-// let leafBlowerSound = await loadSound('./assets/sounds/leafblower.mp3');
-// let stackingSound = await loadSound('./assets/sounds/stacking.mp3');
-// let magnetSound = await loadSound('./assets/sounds/magnet.mp3');	
+let stackingSound = await loadSound('./assets/sounds/mario-paint-stacking.mp3');
 
 // Declarations for generic variables
 let grabber = undefined;
@@ -300,6 +299,15 @@ q5.update = function () {
 	//Stacking effect
 	if (kb.pressing('S')) {
 		stackCards();
+		stackingSound.loop = true;
+		// Make sure the sound is not already playing and play it while they is being held
+		if (!stackingSound.isPlaying()) {
+			stackingSound.play();
+		}
+	}
+	// Stop the sound when the key is released
+	if (kb.released('S')) {
+		stackingSound.stop();
 	}
 
 	// Magnetize effect
@@ -467,9 +475,8 @@ function magnetize() {
 // TODO 1 - 
 // Add sound effects and visuals to effects
 // - GLUE effect
-// - EXPLOSION effect (Boom)
+// - EXPLOSION visual (Boom)
 // - LEAF BLOWER sound (Wind) and cursor?
-// - Stacking sound (Mario Paint)
 // - Magnet effect particles and cursor
 
 // TODO 2 - Raycasting on the leaf blower
