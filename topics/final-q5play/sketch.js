@@ -31,9 +31,12 @@ springLeaf.addAni('./assets/images/ELR_SpringLeaf.png', 5);
 let blueFairy = new Visuals();
 blueFairy.addAni('./assets/images/Fairy1.png', 8);
 let bgImage = loadImage('./assets/images/memphisBG.webp');
-// FIX - Fonts currently break on sprites, can they be used only for helper text?
-// let silomFont = await loadFont('./assets/fonts/Silom.ttf');
-// let jerseyFont = await loadFont('./assets/fonts/Jersey.ttf');
+
+// Declarations for the sounds
+let explosionSound = await loadSound('./assets/sounds/mario-paint-soundpack-explode.mp3');
+// let leafBlowerSound = await loadSound('./assets/sounds/leafblower.mp3');
+// let stackingSound = await loadSound('./assets/sounds/stacking.mp3');
+// let magnetSound = await loadSound('./assets/sounds/magnet.mp3');	
 
 // Declarations for generic variables
 let grabber = undefined;
@@ -355,10 +358,11 @@ function drawBorders(_width) {
 }
 
 function explosionStart() {
-	// TODO - ADD VISUAL AND SOUND
+	// TODO - ADD VISUAL
 	gameCards.drag = 0;
 	gameCards.rotationDrag = 0;
 	world.explodeAt(pointer, 200, 100);
+	explosionSound.play();
 }
 
 function leafBlower() {
