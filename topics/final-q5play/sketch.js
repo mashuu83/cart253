@@ -118,6 +118,8 @@ const settings = {
 	helpText: "(P)rompt (S)tack (J)oin at cursor e(X)plode (G)(R)avity (C)ard (L)eaf Blower (M)agnet",
 }
 
+
+
 // Draw "Table" Borders so Cards stay on screen
 drawBorders(settings.general.borderWidth);
 
@@ -169,6 +171,16 @@ helperBox.visible = false;
 let helperBoxTop = new Sprite(0, -canvas.hh, width, settings.general.helperBoxSize, KINEMATIC);
 helperBoxTop.visible = false;
 
+// Draw the welcome screen, make it dissapear when the mouse is clicked
+let welcomeScreen = new Sprite(0, 0, 1600, 900, STATIC);
+welcomeScreen.layer = layerCounter + 1;
+welcomeScreen.img = './assets/images/welcomeScreen.png';
+welcomeScreen.scale = 2;
+welcomeScreen.overlaps(innerElements);
+
+// Hide all of the inner elements until the first mouse click
+innerElements.visible = false;
+
 // Make Inner elements pass each other
 innerElements.passes(innerElements);
 
@@ -190,6 +202,12 @@ q5.update = function () {
 
 	// Set what happens when a sprite gets clicked
 	if (mouse.presses()) {
+
+		// If the welcome text is visible, hide it and show the inner elements
+		if (welcomeScreen.visible) {
+			welcomeScreen.visible = false;
+			innerElements.visible = true;
+		}
 
 		// TODO - Refactor the click behavior into a function
 		let _clickedSprite = world.getSpriteAt(mouse);
@@ -432,10 +450,9 @@ function magnetize() {
 }
 
 // TODO 1 - 
-// Update fonts for prompt and intro text
 // Add Startup intro screen
 // "Welcome to Elevator Pitch! A Card-Based Toy for sparking ideas,discussions, and joy"
-// "Click and Drag cards to arrange your ideas, using 'J' to stick cards together, or just have fun playing with the various tools"
+// "Click and Drag cards to arrange your ideas, using 'J' to stick cards together, or just have fun playing with the various tools and toys (Can you find any hidden ones?)"
 // Add sound effects and visuals to effects
 // Adjust new card functionality (Spawn location, stacking, colors)
 // Follow (U)p cards or prompts?
