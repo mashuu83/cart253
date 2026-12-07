@@ -31,6 +31,10 @@ let springLeaf = new Visuals();
 springLeaf.addAni('./assets/images/ELR_SpringLeaf.png', 5);
 let blueFairy = new Visuals();
 blueFairy.addAni('./assets/images/Fairy1.png', 8);
+let splat = new Sprite(0, 0, 25, 25, STATIC);
+splat.img = './assets/images/splat00.png';
+splat.visible = false;
+splat.overlaps(innerElements);
 let bgImage = loadImage('./assets/images/memphisBG.webp');
 
 // Declarations for the sounds
@@ -38,6 +42,8 @@ let explosionSound = await loadSound('./assets/sounds/mario-paint-soundpack-expl
 let stackingSound = await loadSound('./assets/sounds/mario-paint-stacking.mp3');
 let chimeSound = await loadSound('./assets/sounds/mario-paint-soundpack-switch.mp3');
 let huhSound = await loadSound('./assets/sounds/mario-paint-soundpack-huh.mp3');
+let hornSound = await loadSound('./assets/sounds/mario-paint-soundpack-horn.mp3');
+let magnetSound = await loadSound('./assets/sounds/mario-paint-soundpack-magnet.mp3');
 
 // Declarations for generic variables
 let grabber = undefined;
@@ -62,6 +68,8 @@ const settings = {
 		magnetPower: 30,
 		promptTextSize: 24,
 		promptString: "Press P to generate a Play Prompt",
+		splatScaleStart: .01,
+		splatScaleEnd: .25,
 	},
 	// Options for the game card/tiles
 	gCard: {
@@ -183,6 +191,9 @@ welcomeScreen.img = './assets/images/welcomeScreen.png';
 welcomeScreen.scale = 2;
 welcomeScreen.overlaps(innerElements);
 
+// Put the splat in last so it shows on top of everything else
+innerElements.add(splat);
+
 // Hide all of the inner elements until the first mouse click
 innerElements.visible = false;
 
@@ -296,6 +307,7 @@ q5.update = function () {
 	//Add a new card with a Twist/Object
 	if (kb.presses('O')) {
 		addTwistCard();
+		hornSound.play();
 	}
 
 	//Stacking effect
@@ -315,6 +327,15 @@ q5.update = function () {
 	// Magnetize effect
 	if (kb.pressing('M')) {
 		magnetize();
+		magnetSound.loop = true;
+		if (!magnetSound.isPlaying()) {
+			magnetSound.play();
+		}
+	}
+	if (kb.released('M')) {
+		magnetSound.stop();
+		// Make the cursor reappear
+		mouse.visible = true;
 	}
 
 	// Accidentally found an effect that I liked while experimenting so I implemented it on right click
@@ -334,8 +355,9 @@ q5.update = function () {
 			glue.forceThreshold = 5000;
 			glue.torqueThreshold = 5000;
 		}
-		// TODO Add particle effect
 		huhSound.play();
+		// TODO Add particle effect, Can't scale particles so trying with a sprite instead
+		makeSplat();
 	}
 
 	if (kb.pressed('P')) {
@@ -355,6 +377,11 @@ q5.update = function () {
 	fallLeaf.draw();
 	blueFairy.cull(8);
 	blueFairy.draw();
+	// Make the splat grow and then disappear
+	splat.scale += 0.01;
+	if (splat.scale > settings.general.splatScaleEnd) {
+		splat.visible = false;
+	}
 };
 
 // FUNCTION DEFINITIONS
@@ -472,17 +499,30 @@ function addTwistCard() {
 	innerElements.add(objectCard);
 }
 
-// TODO - Magnet/Follow/Flocking Effect
+// Magnet/Follow/Flocking Effect
 function magnetize() {
 	innerElements.attractTo(mouseX, mouseY, settings.general.magnetPower);
 }
 
+function makeSplat() {
+	// Trying to force Splat to be the highest layer
+	let highest = 0;
+	for (let sp of allSprites) {
+		if (sp.layer > highest) highest = sp.layer;
+	}
+	splat.layer = highest + 1;
+	splat.x = mouse.x;
+	splat.y = mouse.y;
+	splat.rotation = random(0, 360);
+	splat.scale = settings.general.splatScaleStart;
+	splat.visible = true;
+}
+
 // TODO 1 - 
 // Add sound effects and visuals to effects
-// - GLUE effect
+// - GLUE visual effect
 // - EXPLOSION visual (Boom)
 // - LEAF BLOWER sound (Wind) and cursor?
-// - Magnet effect particles and cursor
 
 // TODO 2 - Raycasting on the leaf blower
 // Mixup/Shuffle/Tornado

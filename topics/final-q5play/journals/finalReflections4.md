@@ -12,4 +12,6 @@ Want to add sounds and visuals to the tools - this is the last item on my tier 1
 
 Added the stacking sound and had unexpected behavior, because it was on a 'pressing' and not a 'presses' had to check if it was already playing, and stop it when the key is released, so happy with the effect
 
+Tried a custom cursor for magnet effect which very much did not work out, but made a cool shooting magnets everywhere effect lol, will experiment more with using emoji
+
 Forcing a certain canvas size (we can't resize artworks!)
