@@ -26,7 +26,8 @@ let twists = new Group();
 let borders = new Group();
 // Additional group to address only inner elements but not borders (useful in Gravity shenanigans)
 let innerElements = new Group();
-innerElements.add(splat);
+// Taking this out it messes with the gravity effect
+// innerElements.add(splat);
 
 // Declarations for the assets
 let fallLeaf = new Visuals();
@@ -224,8 +225,8 @@ q5.update = function () {
 	if (mouse.presses()) {
 
 		// If the welcome text is visible, hide it and show the inner elements
-		if (welcomeScreen.visible) {
-			welcomeScreen.visible = false;
+		if (innerElements.visible == false) {
+			welcomeScreen.delete();
 			innerElements.visible = true;
 		}
 
@@ -301,6 +302,12 @@ q5.update = function () {
 	// Gravity Effect
 	if (kb.pressing('G')) {
 		gravityOn(settings.gravity.amount);
+		// Move the invisible splat away so that it doesn't interfere with the gravity effect
+		splat.scale = .01;
+		splat.x = -5000;
+		splat.y = -5000;
+		// TEST what is messing with us here
+		// allSprites.visible = true;
 	}
 	if (kb.released('G') || kb.released('R')) {
 		gravityOff();
@@ -308,6 +315,9 @@ q5.update = function () {
 	if (kb.pressing('R')) {
 		// Set gravity to the negative amount for reverse
 		gravityOn(-settings.gravity.amount);
+		splat.scale = .01;
+		splat.x = -5000;
+		splat.y = -5000;
 	}
 
 	//Add a new card with a Twist/Object
