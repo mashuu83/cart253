@@ -15,6 +15,9 @@ await Canvas(1536, 864);
 // DECLARE Program Variables and settings
 
 // These are the groups which will hold the variously shaped sprites
+let splat = new Sprite(0, 0, 25, 25, STATIC);
+splat.img = './assets/images/splat00.png';
+splat.visible = false;
 let triangles = new Group();
 let gameCards = new Group();
 let capsules = new Group();
@@ -23,6 +26,7 @@ let twists = new Group();
 let borders = new Group();
 // Additional group to address only inner elements but not borders (useful in Gravity shenanigans)
 let innerElements = new Group();
+innerElements.add(splat);
 
 // Declarations for the assets
 let fallLeaf = new Visuals();
@@ -31,10 +35,6 @@ let springLeaf = new Visuals();
 springLeaf.addAni('./assets/images/ELR_SpringLeaf.png', 5);
 let blueFairy = new Visuals();
 blueFairy.addAni('./assets/images/Fairy1.png', 8);
-let splat = new Sprite(0, 0, 25, 25, STATIC);
-splat.img = './assets/images/splat00.png';
-splat.visible = false;
-splat.overlaps(innerElements);
 let bgImage = loadImage('./assets/images/memphisBG.webp');
 
 // Declarations for the sounds
@@ -186,7 +186,6 @@ helperBoxTop.visible = false;
 
 // Draw the welcome screen, make it dissapear when the mouse is clicked
 let welcomeScreen = new Sprite(0, 0, 1600, 900, STATIC);
-welcomeScreen.layer = layerCounter + 1;
 welcomeScreen.img = './assets/images/welcomeScreen.png';
 welcomeScreen.scale = 2;
 welcomeScreen.overlaps(innerElements);
@@ -207,6 +206,11 @@ innerElements.passes(innerElements);
 q5.update = function () {
 	// Draw the Background image
 	background(bgImage);
+
+	splat.scale += 0.01;
+	if (splat.scale > settings.general.splatScaleEnd) {
+		splat.visible = false;
+	}
 
 	// Draw starting text
 	fill(settings.general.startTextColor);
@@ -380,10 +384,7 @@ q5.update = function () {
 	blueFairy.cull(8);
 	blueFairy.draw();
 	// Make the splat grow and then disappear
-	splat.scale += 0.01;
-	if (splat.scale > settings.general.splatScaleEnd) {
-		splat.visible = false;
-	}
+
 };
 
 // FUNCTION DEFINITIONS
@@ -508,7 +509,6 @@ function magnetize() {
 
 function makeSplat() {
 	layerCounter++;
-	splat.layer = layerCounter;
 	// Testing layering
 	console.log("Splat Layer is: " + splat.layer);
 	splat.x = mouse.x;
@@ -516,6 +516,7 @@ function makeSplat() {
 	splat.rotation = random(0, 360);
 	splat.scale = settings.general.splatScaleStart;
 	splat.visible = true;
+	splat.layer = layerCounter;
 }
 
 // TODO 1 - 
