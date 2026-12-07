@@ -8,6 +8,6 @@ Struggle with layering the welcome screen which encouraged me to find a differen
 
 Added follow up cards to give more depth to the experience
 
-Want to add sounds and visuals to the tools
+Want to add sounds and visuals to the tools - this is the last item on my tier 1 todo list, so I will probably consider the project 1.0 at this point, and add additional features as time allows
 
 Forcing a certain canvas size (we can't resize artworks!)

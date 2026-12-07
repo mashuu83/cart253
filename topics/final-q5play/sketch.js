@@ -462,6 +462,11 @@ function magnetize() {
 
 // TODO 1 - 
 // Add sound effects and visuals to effects
+// - GLUE effect
+// - EXPLOSION effect (Boom)
+// - LEAF BLOWER sound (Wind) and cursor?
+// - Stacking sound (Mario Paint)
+// - Magnet effect particles and cursor
 
 // TODO 2 - Raycasting on the leaf blower
 // Mixup/Shuffle/Tornado
