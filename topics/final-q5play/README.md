@@ -10,8 +10,11 @@ A digital companion to my CART 214 final card deck, a card based toy designed to
 ## Attributions
 
 Uses the q5play engine Visit <https://q5play.org>
+
 Uses 'Corpora' for household object list https://github.com/dariusk/corpora/blob/master/data/objects/objects.json
+
 Memphis pattern by Xiao Mei on Behance: https://www.behance.net/gallery/55454113/Memphis-pattern
+
 Sounds taken from MARIO PAINT (c) 1992 Nintendo
 
 ## License
