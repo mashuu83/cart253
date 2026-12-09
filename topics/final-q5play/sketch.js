@@ -15,8 +15,10 @@ await Canvas(1536, 864);
 // DECLARE Program Variables and settings
 
 // These are the groups which will hold the variously shaped sprites
-let splat = new Sprite(0, 0, 25, 25, STATIC);
-splat.img = './assets/images/splat00.png';
+let splat = new Sprite(0, 0, 50, STATIC);
+// It seems like using an image makes the sprite render beneath other sprites so I am just going to make it a white circle
+splat.fill = 'white'
+// splat.img = './assets/images/splat00.png';
 splat.visible = false;
 let triangles = new Group();
 let gameCards = new Group();
@@ -45,6 +47,8 @@ let chimeSound = await loadSound('./assets/sounds/mario-paint-soundpack-switch.m
 let huhSound = await loadSound('./assets/sounds/mario-paint-soundpack-huh.mp3');
 let hornSound = await loadSound('./assets/sounds/mario-paint-soundpack-horn.mp3');
 let magnetSound = await loadSound('./assets/sounds/mario-paint-soundpack-magnet.mp3');
+let downSound = await loadSound('./assets/sounds/mario-paint-fall.mp3');
+let upSound = await loadSound('./assets/sounds/mario-paint-comeback.mp3');
 
 // Declarations for generic variables
 let grabber = undefined;
@@ -211,6 +215,9 @@ q5.update = function () {
 	splat.scale += 0.01;
 	if (splat.scale > settings.general.splatScaleEnd) {
 		splat.visible = false;
+	}
+	if (splat.scale > settings.general.splatScaleEnd) {
+		splat.scale = settings.general.splatScaleStart;
 	}
 
 	// Draw starting text
@@ -388,6 +395,14 @@ q5.update = function () {
 		chimeSound.play();
 	}
 
+	// Check if a sprite has joints and then make the outline white
+	for (let _gluedSprites of innerElements){
+		if (_gluedSprites.joints.length > 0){
+			_gluedSprites.strokeWeight = 2;
+			_gluedSprites.stroke = 'white';
+		}
+	}
+
 	// CLEANUPS (After doing effects)
 	fallLeaf.cull(8);
 	fallLeaf.draw();
@@ -454,6 +469,9 @@ function spawnFairies() {
 function gravityOn(_strength) {
 	world.gravity.y = _strength;
 	innerElements.collides(innerElements);
+	if (!downSound.isPlaying()){
+		downSound.play();
+	}
 }
 
 function gravityOff() {
@@ -533,7 +551,7 @@ function makeSplat() {
 // Add sound effects and visuals to effects
 // - GLUE visual effect
 // - EXPLOSION visual (Boom)
-// - LEAF BLOWER sound (Wind) and cursor?
+// - LEAF BLOWER sound
 
 // TODO 2 - Raycasting on the leaf blower
 // Mixup/Shuffle/Tornado
