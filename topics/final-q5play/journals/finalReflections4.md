@@ -2,23 +2,20 @@
 
 *December 3-10, 2026*
 
-Added and Adjusted the Play Prompt, giving the user direction for interacting with the project
+My goal for this final week was to add polish to the experience and give the user more guidance on the purpose/goal of the program. The first thing I added was a large welcome screen with some basic instructions about interacting with the sketch. I made this in an external program so that I could use a more unique font without introducing the errors that I ran into when trying to use custom fonts in my project.I had some issues at first layering the welcome screen above all of the cards, so I ended up hiding the cards until the user clicks to dismiss the welcome bubble. I prefer this interaction as it seems cleaner.
 
-Struggle with layering the welcome screen which encouraged me to find a different solution, which I ended up preferring
+To give more depth to the experience for those who want to engage with the brainstorming/ideation side of the cards, I added some new prompts and follow ups to guide the player(s) to ask more questions or continue brainstorming their game ideas.
 
-Added follow up cards to give more depth to the experience
+The last thing I wanted to add this week were sounds to give the project an extra level of playfulness. Since Mario Paint was a big inspiration and has some truly classic sfx, I ended up using sounds from it for a lot of the interactions and tools in my sketch. I absolutely love the extra layer of playfulness that it adds, especially to the (S)tack function, I could loop that sound all day. As I was adding sounds, I noticed that some of them would sound very distorted, eventually I figured out that I was calling the sound every frame during key-hold events instead of just playing it once, so I just added a condition to the sound to make sure it wasn’t already playing before triggering it, which fixed the problem.
 
-Want to add sounds and visuals to the tools - this is the last item on my tier 1 todo list, so I will probably consider the project 1.0 at this point, and add additional features as time allows
+I tried to implement a custom cursor when using some of the tools, such as the magnet and the leaf blower, but following the instructions in the q5play documentation for a custom cursor led to some very inconsistent results, I had an effect where magnet emoji would shoot out from the cursor in every direction, which, while kinda cool, was definitely not what I was going for. 
 
-Added the stacking sound and had unexpected behavior, because it was on a 'pressing' and not a 'presses' had to check if it was already playing, and stop it when the key is released, so happy with the effect
+I went back and forth with making my canvas a static or a dynamic size, and eventually decided for the scope and goals of this project that I would use a static size, my rationale being that a sketch is designed for a certain paper/canvas size so my digital sketch could be too, this allowed me to make sure that my text would always fit and that the canvas would be large enough to accommodate all the cards and still have satisfying interactions (for example on a smaller canvas, the gravity function isn't very fun if the blocks don’t have room to fall). Since it’s a programming class designed for artists, and we can’t dynamically resize a physical artwork canvas, I felt the decision to use a static canvas size was justified.
 
-Sound effects definitely adding extra layer of delight
+Because I think the (J)oin effect is one of the most impactful to the overall experience of creating ‘Elevator Pitches’ I wanted to make sure there was good visual feedback for the user when they used this function. I created a ‘splatter’ of glue that would appear at the cursor when the user pressed ‘J’ so that they would know what exact spot they were joining. However, no matter what I tried (and I genuinely tried about 20 different things, ordering code, layering, forcing layers etc...) I could not get the splat to appear over top of the cards. I decided to give up and try a basic circle sprite instead of the custom splatter, thinking that perhaps custom images would layer differently than constructed sprites, and this did finally fix the issue. While the effect is not as cool looking, I think it is definitely more important to give the user the feedback so I am happy with the circle.
 
-Tried a custom cursor for magnet effect which very much did not work out, but made a cool shooting magnets everywhere effect lol, will experiment more with using emoji
+To give even more visual feedback to what cards are being joined, I added a white border to all the cards which are affected by a glue joint, it doesn’t work perfectly because the joints only exist on one side (not on both cards) and the Grabbing function also acts as a joint, but it does give a nice visual when you use the (J)oin function and shows you in that moment which cards are now attached, so I think this is a really useful feature, even if it could be improved a little.
 
-Forcing a certain canvas size (we can't resize artworks!)
+Overall, even though some things have made me want to tear my hair out, I am really happy that I took the risk and tried experimenting with q5play. I am really happy with how the project turned out, and find it a lot of fun to just mess around with (especially with the new sounds) I think trying out q5 play and really digging in to it will help give me the confidence to build up to a more robust engine like godot in the future, it feels a little bit less daunting now!
 
-Layering does not work, going to try and use the array method instead
-
-
-Part of the process I need to learn is letting things go (wasted so much mental energy on this stupid glue splatter)
+Really looking forward to building more on these new skills, and hope I can make lots of cool sketches/prototypes next semester in 263. It’s been a great semester, and I feel really proud of what I was able to make!

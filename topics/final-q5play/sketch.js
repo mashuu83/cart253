@@ -547,13 +547,7 @@ function makeSplat() {
 	splat.layer = layerCounter;
 }
 
-// TODO 1 - 
-// Add sound effects and visuals to effects
-// - GLUE visual effect
-// - EXPLOSION visual (Boom)
-// - LEAF BLOWER sound
-
-// TODO 2 - Raycasting on the leaf blower
+// Stretch Goals - Raycasting on the leaf blower
 // Mixup/Shuffle/Tornado
 // (B)urn a card to delete it
 // (W)ind
